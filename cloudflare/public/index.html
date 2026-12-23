@@ -603,7 +603,9 @@
   .step-list li { position: relative; padding-left: 16px; }
   .step-list li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 1px; background: var(--moss2); }
   .step p + p { margin-top: 12px; }
-  .community .step { width: min(280px, 72vw); }
+  .community .step { width: min(280px, 72vw); grid-template-rows: auto auto 30px auto; }
+  .community .step h3 { min-height: 3em; display: flex; align-items: flex-end; margin: 0; }
+  .community .step-n { padding-bottom: 14px; } /* room for the tail of the 3 above its label */
   @media (prefers-reduced-motion: reduce) { .hz-join { transition: none; } .hz-join:hover { transform: none; } }
 
   .hz-hud { display: none; }
@@ -960,9 +962,9 @@
           <p class="body">A vast and diverse range of practices, disciplines, and approaches can contribute to this relationship, and they need to be integrated to achieve the ultimate goal.</p>
           <p class="hz-cue">Keep scrolling <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></p>
         </div>
-        <div class="hz-panel hz-join-panel"><a class="hz-join" href="#contact" data-engage="community"><span>Be part of the Community Hub now!</span><small>Join the hub</small></a></div>
-        <article class="hz-panel step rv" data-step><span class="step-n">01</span><span class="node"></span><h3>Connect fragmented expertise</h3><p>The hub connects destination project specialists across wellness, ecology, design, and hospitality.</p></article>
-        <article class="hz-panel step rv" data-step><span class="step-n">02</span><span class="node"></span><h3>The community</h3>
+        <div class="hz-panel hz-join-panel"><a class="hz-join" href="#contact" data-engage="community"><span>Be part of the Community Hub now!</span></a></div>
+        <article class="hz-panel step rv" data-step><span class="step-n">01</span><h3>Connect fragmented expertise</h3><span class="node"></span><p>The hub connects destination project specialists across wellness, ecology, design, and hospitality.</p></article>
+        <article class="hz-panel step rv" data-step><span class="step-n">02</span><h3>The community</h3><span class="node"></span>
           <ul class="step-list">
             <li>Environmental experts on water, energy, soil, and food resilience</li>
             <li>Destination partners</li>
@@ -970,9 +972,9 @@
             <li>Body and mind health specialists</li>
             <li>Vetted services and products</li>
           </ul></article>
-        <article class="hz-panel step rv" data-step><span class="step-n">03</span><span class="node"></span><h3>Businesses of all sizes are welcome</h3><p>Find individuals or established companies to collaborate with, with the goal of implementing a comprehensive and resilient wellness operation.</p><p>It is easy to find the best match for your company. Become an Expert member, a Member business, or a Sponsor.</p></article>
-        <article class="hz-panel step rv" data-step><span class="step-n">04</span><span class="node"></span><h3>Stay connected</h3><p>Beyond matching collaborations, you can learn through webinars, check destination calendars, post a role or your expertise, and publish your reviews and lessons learned.</p><p>Stay connected with this global community throughout the year.</p></article>
-        <div class="hz-panel hz-join-panel"><a class="hz-join" href="#contact" data-engage="community"><span>Be part of the Community Hub now!</span><small>Join the hub</small></a></div>
+        <article class="hz-panel step rv" data-step><span class="step-n">03</span><h3>Businesses of all sizes are welcome</h3><span class="node"></span><p>Find individuals or established companies to collaborate with, with the goal of implementing a comprehensive and resilient wellness operation.</p><p>It is easy to find the best match for your company. Become an Expert member, a Member business, or a Sponsor.</p></article>
+        <article class="hz-panel step rv" data-step><span class="step-n">04</span><h3>Stay connected</h3><span class="node"></span><p>Beyond matching collaborations, you can learn through webinars, check destination calendars, post a role or your expertise, and publish your reviews and lessons learned.</p><p>Stay connected with this global community throughout the year.</p></article>
+        <div class="hz-panel hz-join-panel"><a class="hz-join" href="#contact" data-engage="community"><span>Be part of the Community Hub now!</span></a></div>
       </div>
       <div class="hz-hud" aria-hidden="true">
         <span class="hz-label">Community Hub</span>
