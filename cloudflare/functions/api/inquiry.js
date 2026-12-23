@@ -15,6 +15,7 @@ const ENGAGE = new Set([
   'I am an operator',
   'I represent an institution',
   'I am a specialist or collaborator',
+  'I want to join the Community Hub',
   'Other',
 ]);
 const LIMITS = { name: 120, org: 160, email: 254, location: 160, description: 4000, link: 500 };

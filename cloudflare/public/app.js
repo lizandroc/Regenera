@@ -589,6 +589,7 @@
       if (inside.hidden) return;
       hzs.forEach(h => {
         h.sec.style.height = '';
+        h.steps.forEach(st => { st.style.minHeight = ''; });
         // Sideways travel follows the visitor's own scrolling, so it stays on with reduced motion;
         // only the easing and the picture drift are dropped for those visitors.
         const can = inside.clientHeight >= 560;
@@ -600,6 +601,9 @@
             [...h.track.querySelectorAll('.hz-intro')].some(p => p.offsetHeight > h.pin.clientHeight - 56)) {
           h.on = false; h.sec.classList.remove('hz-on'); h.track.style.transform = ''; return;
         }
+        // Steps are centred in the track, so steps of equal height keep their markers on one line.
+        const tallest = Math.max(0, ...h.steps.map(st => st.offsetHeight));
+        h.steps.forEach(st => { st.style.minHeight = tallest + 'px'; });
         h.steps.forEach(s => { const n = s.querySelector('.node'); if (n) s.style.setProperty('--line-y', (n.offsetTop + n.offsetHeight / 2) + 'px'); });
         h.dist = Math.max(0, h.track.scrollWidth - h.pin.clientWidth);
         h.sec.style.height = (h.pin.clientHeight + h.dist) + 'px';

@@ -218,11 +218,11 @@
 
   /* Numbered menu in the header. Below 1100px it folds into an Index button. */
   .index { position: relative; }
-  .index ol { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(16px, 2vw, 30px); }
+  .index ol { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(12px, 1.25vw, 20px); }
   .index a {
     color: inherit; text-decoration: none; white-space: nowrap;
     display: grid; grid-template-columns: auto auto; gap: 6px 8px; align-items: center;
-    font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; opacity: .72; transition: opacity .3s;
+    font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; opacity: .72; transition: opacity .3s;
   }
   .index a:hover, .index a:focus-visible, .index a.on { opacity: 1; }
   .index .n { font-variant-numeric: tabular-nums; letter-spacing: .1em; opacity: .85; }
@@ -567,7 +567,7 @@
   .hz-cue svg { width: 14px; height: 14px; animation: nudge 1.8s ease-in-out infinite; }
   @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
 
-  .step { width: min(250px, 70vw); display: grid; grid-template-rows: auto 30px auto auto; gap: 14px; position: relative; }
+  .step { width: min(250px, 70vw); display: grid; grid-template-rows: auto 30px auto auto; align-content: start; gap: 14px; position: relative; }
   .step-n { font-family: var(--serif); font-style: italic; font-size: clamp(84px, 9vw, 132px); line-height: .85; color: var(--moss); opacity: .9; }
   .step .node {
     width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--moss2); background: var(--paper2);
@@ -585,6 +585,26 @@
 
   .hz .card { width: min(480px, 86vw); }
   .hz-end { width: min(420px, 80vw); display: grid; gap: 28px; justify-items: start; }
+
+  /* Community Hub: same sideways track, with round "join" buttons between the steps. */
+  .hz-join-panel { display: grid; place-items: center; }
+  .hz-join {
+    width: clamp(220px, 24vw, 300px); aspect-ratio: 1; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 34px;
+    text-wrap: balance; background: var(--moss); color: #f6f4ef; text-decoration: none;
+    font-family: var(--serif); font-size: clamp(24px, 2.3vw, 32px); line-height: 1.08;
+    box-shadow: 0 24px 60px -28px rgba(8, 14, 12, .55);
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1), background-color .3s ease;
+  }
+  .hz-join small { display: block; font-family: var(--font-brand); font-size: 10.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--sage); }
+  .hz-join:hover { transform: scale(1.04); background: var(--moss2); }
+  .hz-join:focus-visible { outline: 2px solid var(--moss); outline-offset: 6px; }
+  .step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 16px; line-height: 1.5; color: var(--text); max-width: 30ch; }
+  .step-list li { position: relative; padding-left: 16px; }
+  .step-list li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 1px; background: var(--moss2); }
+  .step p + p { margin-top: 12px; }
+  .community .step { width: min(280px, 72vw); }
+  @media (prefers-reduced-motion: reduce) { .hz-join { transition: none; } .hz-join:hover { transform: none; } }
 
   .hz-hud { display: none; }
 
@@ -613,6 +633,7 @@
   .hz:not(.hz-on) .hz-img img { transform: none !important; }
   .hz:not(.hz-on) .hz-cue { display: none; }
   .hz:not(.hz-on) .hz-lead-img { height: auto; aspect-ratio: 4 / 3; }
+  .hz:not(.hz-on) .hz-join-panel { justify-items: start; }
   @media (prefers-reduced-motion: reduce) { .hz-cue, .hz-cue svg { animation: none; } }
 
   /* Partner with us: four full-width picture cards, stacked. Each card pins as its end reaches the
@@ -782,8 +803,9 @@
           <li><a href="#platform" data-jump data-sec="platform"><span class="n">02</span><span>Platform</span><span class="bar"><i></i></span></a></li>
           <li><a href="#beliefs" data-jump data-sec="beliefs"><span class="n">03</span><span>Beliefs</span><span class="bar"><i></i></span></a></li>
           <li><a href="#wellness" data-jump data-sec="wellness"><span class="n">04</span><span>Wellness</span><span class="bar"><i></i></span></a></li>
-          <li><a href="#collaborate" data-jump data-sec="collaborate"><span class="n">05</span><span>Partner with us</span><span class="bar"><i></i></span></a></li>
-          <li><a href="#contact" data-jump data-sec="contact"><span class="n">06</span><span>Contact</span><span class="bar"><i></i></span></a></li>
+          <li><a href="#community" data-jump data-sec="community"><span class="n">05</span><span>Community Hub</span><span class="bar"><i></i></span></a></li>
+          <li><a href="#collaborate" data-jump data-sec="collaborate"><span class="n">06</span><span>Partner with us</span><span class="bar"><i></i></span></a></li>
+          <li><a href="#contact" data-jump data-sec="contact"><span class="n">07</span><span>Contact</span><span class="bar"><i></i></span></a></li>
         </ol>
       </nav>
       </div>
@@ -929,6 +951,37 @@
     </div>
   </section>
 
+  <section class="hz stack community" id="community" aria-label="Community Hub" data-tone="light">
+    <div class="hz-pin">
+      <div class="hz-track">
+        <div class="hz-panel hz-intro">
+          <p class="eyebrow2">Community Hub</p>
+          <h2>Wellbeing emerges from the interconnected relationship between Body, Mind, and Place.</h2>
+          <p class="body">A vast and diverse range of practices, disciplines, and approaches can contribute to this relationship, and they need to be integrated to achieve the ultimate goal.</p>
+          <p class="hz-cue">Keep scrolling <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></p>
+        </div>
+        <div class="hz-panel hz-join-panel"><a class="hz-join" href="#contact" data-engage="community"><span>Be part of the Community Hub now!</span><small>Join the hub</small></a></div>
+        <article class="hz-panel step rv" data-step><span class="step-n">01</span><span class="node"></span><h3>Connect fragmented expertise</h3><p>The hub connects destination project specialists across wellness, ecology, design, and hospitality.</p></article>
+        <article class="hz-panel step rv" data-step><span class="step-n">02</span><span class="node"></span><h3>The community</h3>
+          <ul class="step-list">
+            <li>Environmental experts on water, energy, soil, and food resilience</li>
+            <li>Destination partners</li>
+            <li>Architects</li>
+            <li>Body and mind health specialists</li>
+            <li>Vetted services and products</li>
+          </ul></article>
+        <article class="hz-panel step rv" data-step><span class="step-n">03</span><span class="node"></span><h3>Businesses of all sizes are welcome</h3><p>Find individuals or established companies to collaborate with, with the goal of implementing a comprehensive and resilient wellness operation.</p><p>It is easy to find the best match for your company. Become an Expert member, a Member business, or a Sponsor.</p></article>
+        <article class="hz-panel step rv" data-step><span class="step-n">04</span><span class="node"></span><h3>Stay connected</h3><p>Beyond matching collaborations, you can learn through webinars, check destination calendars, post a role or your expertise, and publish your reviews and lessons learned.</p><p>Stay connected with this global community throughout the year.</p></article>
+        <div class="hz-panel hz-join-panel"><a class="hz-join" href="#contact" data-engage="community"><span>Be part of the Community Hub now!</span><small>Join the hub</small></a></div>
+      </div>
+      <div class="hz-hud" aria-hidden="true">
+        <span class="hz-label">Community Hub</span>
+        <span class="hz-bar"><i></i></span>
+        <span class="hz-count">01 / 04</span>
+      </div>
+    </div>
+  </section>
+
   <section class="sec collab stack" id="collaborate" aria-label="Partner with us" data-tone="light">
     <div class="wrap split collab-head">
       <div class="rv">
@@ -1010,6 +1063,7 @@
             <label class="chip"><input type="radio" name="engage" id="e-operator" value="I am an operator"><span>I am an operator</span></label>
             <label class="chip"><input type="radio" name="engage" id="e-institution" value="I represent an institution"><span>I represent an institution</span></label>
             <label class="chip"><input type="radio" name="engage" id="e-specialist" value="I am a specialist or collaborator"><span>I am a specialist or collaborator</span></label>
+            <label class="chip"><input type="radio" name="engage" id="e-community" value="I want to join the Community Hub"><span>I want to join the Community Hub</span></label>
             <label class="chip"><input type="radio" name="engage" id="e-other" value="Other"><span>Other</span></label>
           </fieldset>
           <div class="row2">
@@ -1058,6 +1112,7 @@
               <a href="#platform" data-jump>Platform</a>
               <a href="#beliefs" data-jump>Beliefs</a>
               <a href="#wellness" data-jump>Wellness</a>
+              <a href="#community" data-jump>Community Hub</a>
               <a href="#collaborate" data-jump>Partner with us</a>
               <a href="#contact" data-jump>Contact</a>
             </nav>

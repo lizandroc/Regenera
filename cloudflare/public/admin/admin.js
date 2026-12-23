@@ -8,6 +8,7 @@
     'I am an operator': 'Operator',
     'I represent an institution': 'Institution',
     'I am a specialist or collaborator': 'Specialist',
+    'I want to join the Community Hub': 'Community Hub',
     'Other': 'Other',
   };
   const VIA = { email: 'by email', call: 'by phone call', meeting: 'in a meeting', other: '' };
