@@ -461,6 +461,17 @@
   .dim-n { margin: 0 0 10px; font-size: 11px; letter-spacing: .3em; color: rgba(255, 255, 255, .5); font-variant-numeric: tabular-nums; }
   .dim-panel h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1; color: var(--sage); margin-bottom: 16px; }
   .dim-panel .body { animation: fadeUp .6s ease; }
+  /* Leads from the six dimensions into the Community Hub section that follows. */
+  .dim-link {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; padding-bottom: 6px;
+    color: var(--sage); text-decoration: none; border-bottom: 1px solid currentColor;
+    font-size: 11px; letter-spacing: .22em; text-transform: uppercase; line-height: 1.6;
+  }
+  .dim-link svg { width: 13px; height: 13px; flex: none; transition: transform .25s; }
+  .dim-link:hover { color: #fff; }
+  .dim-link:hover svg { transform: translateX(3px); }
+  .dim-link:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .dim-link svg { transition: none; } }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   .well-foot {
     margin: clamp(56px, 7vw, 90px) 0 0; padding-top: 36px; border-top: 1px solid rgba(255, 255, 255, .15);
@@ -947,6 +958,8 @@
           <p class="dim-n" id="dimN">01 / 06</p>
           <h3 id="dimName">Physical</h3>
           <p class="body" id="dimText" aria-live="off">Movement, nutrition, restorative sleep, preventive health, longevity, and connection with nature.</p>
+          <a class="dim-link" href="#community" data-jump>Explore the Community Hub
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
         </div>
       </div>
       <p class="well-foot rv">Nature, architecture, food, movement, learning, culture, community, creativity, restoration, and purpose reinforce one another as part of the wellness experience.</p>
